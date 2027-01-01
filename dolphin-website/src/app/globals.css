@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colour tokens */
+  --color-primary: #0B2A43;
+  --color-accent: #0F6FA8;
+  --color-accent-hover: #0B5884;
+  --color-sand: #D8C3A0;
+  --color-surface: #F7F5F1;
+  --color-white: #FFFFFF;
+  --color-text: #1F2933;
+  --color-muted: #526272;
+  --color-border: #E3E0DA;
+
+  /* Typography — next/font sets --font-heading / --font-body on <html> */
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing scale */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-24: 96px;
+
+  /* Radius */
+  --radius-btn: 8px;
+  --radius-card: 12px;
+
+  /* Shadow */
+  --shadow-card: 0 4px 20px rgb(11 42 67 / 0.08);
+
+  /* Container */
+  --container-site: 1200px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+}
