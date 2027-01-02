@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import ImageWithSkeleton from "@/components/ui/ImageWithSkeleton";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { motionTokens } from "@/lib/motion";
@@ -104,7 +104,7 @@ export default function ImageSlider({
           }}
           className="absolute inset-0 cursor-grab active:cursor-grabbing"
         >
-          <Image
+          <ImageWithSkeleton
             src={slide.src}
             alt={slide.alt}
             fill

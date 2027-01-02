@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import ImageWithSkeleton from "@/components/ui/ImageWithSkeleton";
 import HeroSection from "@/components/sections/HeroSection";
 import Container from "@/components/layout/Container";
 import ImageSlider from "@/components/ui/ImageSlider";
@@ -51,7 +52,7 @@ export default function ApplicationsPage() {
         heading="Where quartz sand"
         headingAccent="does the work."
         subtext="Quartz sand is a core raw material in several industrial processes. Here are the sectors we supply." // PLACEHOLDER
-        backgroundImage="/images/applications.png"
+        backgroundImage="/images/applications.webp"
         backgroundAlt="Industrial applications of quartz sand"
       />
 
@@ -79,7 +80,7 @@ export default function ApplicationsPage() {
                         />
                       ) : (
                         <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] shadow-[var(--shadow-card)]">
-                          <Image
+                          <ImageWithSkeleton
                             src={app.imageSrc}
                             alt={app.imageAlt}
                             fill
@@ -153,7 +154,7 @@ export default function ApplicationsPage() {
       <section className="relative overflow-hidden py-20 md:py-28 bg-[var(--color-primary)]">
         <div aria-hidden className="absolute inset-0 opacity-20">
           <Image
-            src="/images/app-industrial-plant.png"
+            src="/images/app-industrial-plant.webp"
             alt=""
             fill
             sizes="100vw"

@@ -199,7 +199,7 @@ export default function HeroSection({
                 src={backgroundImage}
                 alt={backgroundAlt}
                 fill
-                preload
+                priority
                 sizes="100vw"
                 className="object-cover"
               />

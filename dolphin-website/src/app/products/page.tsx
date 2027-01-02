@@ -53,7 +53,7 @@ export default function ProductsPage() {
         heading="Quartz sand grades,"
         headingAccent="by spec."
         subtext="A range of grades and mesh sizes, all washed and screened to fixed tolerances. Ask for a spec sheet or pricing." // PLACEHOLDER
-        backgroundImage="/images/product-cards.png"
+        backgroundImage="/images/product-cards.webp"
         backgroundAlt="Quartz sand products"
         ctas={[
           { label: "Request a quote", href: "/contact", variant: "primary" },

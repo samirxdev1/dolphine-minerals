@@ -19,7 +19,7 @@ export const products: Product[] = [
     sio2: "99.5% SiO₂", // PLACEHOLDER
     description:
       "Fine quartz sand with a consistent particle distribution. Suited to filtration and precision casting.", // PLACEHOLDER
-    imageSrc: "/images/product-cards.png",
+    imageSrc: "/images/product-cards.webp",
     imageAlt: "Fine silica sand sample",
   },
   {
@@ -30,7 +30,7 @@ export const products: Product[] = [
     sio2: "99.2% SiO₂", // PLACEHOLDER
     description:
       "Medium-grade quartz sand with uniform grain size. Used in construction and industrial blasting.", // PLACEHOLDER
-    imageSrc: "/images/warehouse-packaging.png",
+    imageSrc: "/images/warehouse-packaging.webp",
     imageAlt: "Medium silica sand packaging",
   },
   {
@@ -41,7 +41,7 @@ export const products: Product[] = [
     sio2: "98.8% SiO₂", // PLACEHOLDER
     description:
       "Coarse-grained quartz sand for heavy-duty use in road construction and aggregate production.", // PLACEHOLDER
-    imageSrc: "/images/hero.png",
+    imageSrc: "/images/hero.webp",
     imageAlt: "Coarse silica sand sample",
   },
   {
@@ -52,7 +52,7 @@ export const products: Product[] = [
     sio2: "99.9% SiO₂", // PLACEHOLDER
     description:
       "High-purity quartz for semiconductor, optical glass, and advanced electronics manufacturing.", // PLACEHOLDER
-    imageSrc: "/images/product-cards.png",
+    imageSrc: "/images/product-cards.webp",
     imageAlt: "High-purity quartz sand sample",
   },
   {
@@ -63,7 +63,7 @@ export const products: Product[] = [
     sio2: "99.0% SiO₂", // PLACEHOLDER
     description:
       "Acid-washed quartz sand with low impurity levels. Suited to water treatment and pool filtration.", // PLACEHOLDER
-    imageSrc: "/images/warehouse-packaging.png",
+    imageSrc: "/images/warehouse-packaging.webp",
     imageAlt: "Washed silica sand sample",
   },
   {
@@ -74,7 +74,7 @@ export const products: Product[] = [
     sio2: "98.5% SiO₂", // PLACEHOLDER
     description:
       "Processed quartz sand for foundry moulding where thermal stability matters.", // PLACEHOLDER
-    imageSrc: "/images/hero.png",
+    imageSrc: "/images/hero.webp",
     imageAlt: "Foundry moulding sand sample",
   },
 ];

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ImageWithSkeleton from "@/components/ui/ImageWithSkeleton";
 import HeroSection from "@/components/sections/HeroSection";
 import StatStrip from "@/components/ui/StatStrip";
 import Container from "@/components/layout/Container";
@@ -114,8 +115,8 @@ export default function HomePage() {
             <Reveal delay={0.15}>
               <div className="relative">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] shadow-[var(--shadow-card)]">
-                  <Image
-                    src="/images/about.png"
+                  <ImageWithSkeleton
+                    src="/images/about.webp"
                     alt="Dolphin processing operations" // PLACEHOLDER
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -221,7 +222,7 @@ export default function HomePage() {
                   className="group block overflow-hidden rounded-[16px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card)]"
                 >
                   <div className="relative h-48 overflow-hidden">
-                    <Image
+                    <ImageWithSkeleton
                       src={app.imageSrc}
                       alt={app.imageAlt}
                       fill
@@ -302,7 +303,7 @@ export default function HomePage() {
         {/* Decorative background image */}
         <div aria-hidden className="absolute inset-0 opacity-20">
           <Image
-            src="/images/warehouse-packaging.png"
+            src="/images/warehouse-packaging.webp"
             alt=""
             fill
             sizes="100vw"

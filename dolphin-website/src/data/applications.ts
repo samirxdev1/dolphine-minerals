@@ -45,7 +45,7 @@ export const applications: Application[] = [
     title: "Water treatment (ETP & STP)",
     description:
       "Quartz sand is the standard filter media for effluent treatment, sewage treatment, and municipal water systems. Consistent grain size keeps flow rates steady and particulate capture predictable.", // PLACEHOLDER
-    imageSrc: "/images/app-etp-stp.png",
+    imageSrc: "/images/app-etp-stp.webp",
     imageAlt: "Effluent and sewage treatment plant using quartz sand filter media",
     slides: waterTreatmentSlides,
     learnMoreHref: "#water-treatment",
@@ -55,7 +55,7 @@ export const applications: Application[] = [
     title: "Swimming pool filtration",
     description:
       "Graded silica sand keeps pool water clear by trapping fine contaminants. Our washed, acid-treated product meets the purity bars for residential and commercial pools.", // PLACEHOLDER
-    imageSrc: "/images/app-swimming-pool.png",
+    imageSrc: "/images/app-swimming-pool.webp",
     imageAlt: "Swimming pool filtration using silica sand media",
     learnMoreHref: "#swimming-pools",
   },
@@ -64,7 +64,7 @@ export const applications: Application[] = [
     title: "Industrial processing",
     description:
       "Chemical plants and metallurgical works use silica sand as a raw material and process aid. We supply consistent grades at the volumes those operations need.", // PLACEHOLDER
-    imageSrc: "/images/app-industrial-plant.png",
+    imageSrc: "/images/app-industrial-plant.webp",
     imageAlt: "Industrial processing plant using quartz raw material",
     learnMoreHref: "#industrial-plants",
   },
@@ -73,7 +73,7 @@ export const applications: Application[] = [
     title: "Construction & glass",
     description:
       "Quartz sand is a structural input in concrete, mortar, and flat glass production. Our graded products meet the specs for high-strength and optical applications.", // PLACEHOLDER
-    imageSrc: "/images/applications.png",
+    imageSrc: "/images/applications.webp",
     imageAlt: "Construction and glass manufacturing applications",
     learnMoreHref: "#construction-glass",
   },

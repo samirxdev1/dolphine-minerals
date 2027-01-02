@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import ImageWithSkeleton from "@/components/ui/ImageWithSkeleton";
 import HeroSection from "@/components/sections/HeroSection";
 import Container from "@/components/layout/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -59,7 +60,7 @@ export default function AboutPage() {
         heading="A quartz sand supplier,"
         headingAccent="built to spec."
         subtext="We started with one product and a simple promise: deliver the grade our clients specified, on time. That is still the job." // PLACEHOLDER
-        backgroundImage="/images/about.png"
+        backgroundImage="/images/about.webp"
         backgroundAlt="Dolphin operations"
       />
 
@@ -72,8 +73,8 @@ export default function AboutPage() {
             <Reveal delay={0.1}>
               <div className="relative">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] shadow-[var(--shadow-card)]">
-                  <Image
-                    src="/images/about.png"
+                  <ImageWithSkeleton
+                    src="/images/about.webp"
                     alt="Dolphin processing facility" // PLACEHOLDER
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"

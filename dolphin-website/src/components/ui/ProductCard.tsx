@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import ImageWithSkeleton from "@/components/ui/ImageWithSkeleton";
 import type { Product } from "@/data/products";
 
 interface ProductCardProps {
@@ -14,7 +14,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-[var(--color-border)] bg-[var(--color-white)] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-accent)]/30 hover:shadow-[var(--shadow-card)]"
     >
       <div className="relative h-56 overflow-hidden bg-[var(--color-surface)]">
-        <Image
+        <ImageWithSkeleton
           src={product.imageSrc}
           alt={product.imageAlt}
           fill
