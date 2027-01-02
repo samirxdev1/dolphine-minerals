@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ImageWithSkeleton from "@/components/ui/ImageWithSkeleton";
 import HeroSection from "@/components/sections/HeroSection";
+import WorldMapSection from "@/components/sections/WorldMapSection";
 import StatStrip from "@/components/ui/StatStrip";
 import Container from "@/components/layout/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -258,7 +259,10 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 6. Why us */}
+      {/* 6. Countries we serve — world map */}
+      <WorldMapSection />
+
+      {/* 7. Why us */}
       <section className="relative overflow-hidden py-20 md:py-28 bg-[var(--color-surface)]">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">

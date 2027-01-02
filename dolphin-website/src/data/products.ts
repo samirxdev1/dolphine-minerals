@@ -7,74 +7,143 @@ export interface Product {
   description: string;
   imageSrc: string;
   imageAlt: string;
+  variants?: Product[];
 }
 
 // PLACEHOLDER — replace all values with verified product data before launch
 export const products: Product[] = [
   {
-    id: "fine-silica-sand",
-    name: "Fine Silica Sand",
-    grade: "Grade A", // PLACEHOLDER
-    mesh: "50/100 Mesh", // PLACEHOLDER
-    sio2: "99.5% SiO₂", // PLACEHOLDER
+    id: "quartz-sand",
+    name: "Quartz Sand",
+    grade: "Filter Media",
+    mesh: "0.4 – 2.0 mm",
+    sio2: "99% SiO₂",
     description:
-      "Fine quartz sand with a consistent particle distribution. Suited to filtration and precision casting.", // PLACEHOLDER
+      "Washed and graded silica sand used as primary filter media in water treatment and industrial filtration.",
     imageSrc: "/images/product-cards.webp",
-    imageAlt: "Fine silica sand sample",
+    imageAlt: "Quartz sand filter media",
   },
   {
-    id: "medium-silica-sand",
-    name: "Medium Silica Sand",
-    grade: "Grade B", // PLACEHOLDER
-    mesh: "30/60 Mesh", // PLACEHOLDER
-    sio2: "99.2% SiO₂", // PLACEHOLDER
+    id: "gravels",
+    name: "Gravels",
+    grade: "Support Media",
+    mesh: "2 – 40 mm",
+    sio2: "Silica based",
     description:
-      "Medium-grade quartz sand with uniform grain size. Used in construction and industrial blasting.", // PLACEHOLDER
+      "Graded silica gravels used as under-bed support layers in pressure and gravity filters.",
     imageSrc: "/images/warehouse-packaging.webp",
-    imageAlt: "Medium silica sand packaging",
+    imageAlt: "Graded silica gravels",
   },
   {
-    id: "coarse-silica-sand",
-    name: "Coarse Silica Sand",
-    grade: "Grade C", // PLACEHOLDER
-    mesh: "16/30 Mesh", // PLACEHOLDER
-    sio2: "98.8% SiO₂", // PLACEHOLDER
+    id: "anthracite",
+    name: "Anthracite",
+    grade: "Filter Media",
+    mesh: "0.6 – 1.6 mm",
+    sio2: "Low ash",
     description:
-      "Coarse-grained quartz sand for heavy-duty use in road construction and aggregate production.", // PLACEHOLDER
+      "High-carbon anthracite used in dual and multi-media filters for turbidity and solids reduction.",
     imageSrc: "/images/hero.webp",
-    imageAlt: "Coarse silica sand sample",
+    imageAlt: "Anthracite filter media",
   },
   {
-    id: "high-purity-quartz",
-    name: "High-Purity Quartz",
-    grade: "Grade AA", // PLACEHOLDER
-    mesh: "100/200 Mesh", // PLACEHOLDER
-    sio2: "99.9% SiO₂", // PLACEHOLDER
+    id: "manganese-dioxide",
+    name: "Manganese Dioxide (MnO₂)",
+    grade: "Iron & Manganese Removal",
+    mesh: "0.5 – 1.2 mm",
+    sio2: "≥ 80% MnO₂",
     description:
-      "High-purity quartz for semiconductor, optical glass, and advanced electronics manufacturing.", // PLACEHOLDER
+      "Catalytic media for removing iron, manganese and hydrogen sulphide from groundwater.",
     imageSrc: "/images/product-cards.webp",
-    imageAlt: "High-purity quartz sand sample",
+    imageAlt: "Manganese dioxide filter media",
   },
   {
-    id: "washed-silica-sand",
-    name: "Washed Silica Sand",
-    grade: "Grade A", // PLACEHOLDER
-    mesh: "20/40 Mesh", // PLACEHOLDER
-    sio2: "99.0% SiO₂", // PLACEHOLDER
+    id: "river-silica-sand",
+    name: "River Silica Sand",
+    grade: "Filter Media",
+    mesh: "0.5 – 1.0 mm",
+    sio2: "98% SiO₂",
     description:
-      "Acid-washed quartz sand with low impurity levels. Suited to water treatment and pool filtration.", // PLACEHOLDER
+      "Naturally rounded river silica sand, suited to swimming pool and drinking-water filtration.",
     imageSrc: "/images/warehouse-packaging.webp",
-    imageAlt: "Washed silica sand sample",
+    imageAlt: "River silica sand",
   },
   {
-    id: "moulding-sand",
-    name: "Foundry Moulding Sand",
-    grade: "Grade B", // PLACEHOLDER
-    mesh: "40/70 Mesh", // PLACEHOLDER
-    sio2: "98.5% SiO₂", // PLACEHOLDER
+    id: "garnet-sand",
+    name: "Garnet Sand",
+    grade: "Filter & Abrasive",
+    mesh: "0.3 – 1.5 mm",
+    sio2: "High density",
     description:
-      "Processed quartz sand for foundry moulding where thermal stability matters.", // PLACEHOLDER
+      "High-density garnet used as the fine layer of multi-media filters and in precision blasting.",
     imageSrc: "/images/hero.webp",
-    imageAlt: "Foundry moulding sand sample",
+    imageAlt: "Garnet sand",
+  },
+  {
+    id: "activated-alumina",
+    name: "Activated Alumina",
+    grade: "Adsorbent",
+    mesh: "2 – 5 mm balls",
+    sio2: "≥ 92% Al₂O₃",
+    description:
+      "Adsorbent for defluoridation, arsenic removal and gas drying applications.",
+    imageSrc: "/images/product-cards.webp",
+    imageAlt: "Activated alumina balls",
+  },
+  {
+    id: "walnut-shell",
+    name: "Walnut Shell Filter Media",
+    grade: "Oil & Grease Removal",
+    mesh: "0.4 – 1.2 mm",
+    sio2: "Organic",
+    description:
+      "Crushed walnut shell used to remove free oil and suspended solids from produced and process water.",
+    imageSrc: "/images/warehouse-packaging.webp",
+    imageAlt: "Walnut shell filter media",
+  },
+  {
+    id: "activated-carbon",
+    name: "Activated Carbon",
+    grade: "Adsorbent",
+    mesh: "Multiple grades",
+    sio2: "High surface area",
+    description:
+      "Coal and coconut-shell activated carbon for taste, odour, chlorine and organics removal — available in granular, powder and pellet forms.",
+    imageSrc: "/images/hero.webp",
+    imageAlt: "Activated carbon media",
+    variants: [
+      {
+        id: "granular-activated-carbon",
+        name: "Granular Activated Carbon",
+        grade: "GAC",
+        mesh: "8 × 30 mesh",
+        sio2: "Iodine ≥ 900",
+        description:
+          "Granular activated carbon for fixed-bed adsorbers in drinking-water and process treatment.",
+        imageSrc: "/images/hero.webp",
+        imageAlt: "Granular activated carbon",
+      },
+      {
+        id: "powder-activated-carbon",
+        name: "Powder Activated Carbon",
+        grade: "PAC",
+        mesh: "200 – 325 mesh",
+        sio2: "Iodine ≥ 800",
+        description:
+          "Fine powder activated carbon dosed directly for colour, taste and micropollutant removal.",
+        imageSrc: "/images/hero.webp",
+        imageAlt: "Powder activated carbon",
+      },
+      {
+        id: "extruded-activated-carbon",
+        name: "Extruded Activated Carbon Pellets",
+        grade: "EAC",
+        mesh: "4 mm pellets",
+        sio2: "Iodine ≥ 1000",
+        description:
+          "Extruded carbon pellets for vapour-phase adsorption and solvent recovery.",
+        imageSrc: "/images/hero.webp",
+        imageAlt: "Extruded activated carbon pellets",
+      },
+    ],
   },
 ];

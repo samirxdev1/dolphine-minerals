@@ -1,7 +1,30 @@
-export const navLinks = [
+import { products } from "./products";
+
+export interface NavChild {
+  label: string;
+  href: string;
+  children?: NavChild[];
+}
+
+export interface NavLink {
+  label: string;
+  href: string;
+  children?: NavChild[];
+}
+
+const productChildren: NavChild[] = products.map((p) => ({
+  label: p.name,
+  href: `/products#${p.id}`,
+  children: p.variants?.map((v) => ({
+    label: v.name,
+    href: `/products#${v.id}`,
+  })),
+}));
+
+export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Products", href: "/products" },
+  { label: "Products", href: "/products", children: productChildren },
   { label: "Applications", href: "/applications" },
   { label: "Contact", href: "/contact" },
 ];
