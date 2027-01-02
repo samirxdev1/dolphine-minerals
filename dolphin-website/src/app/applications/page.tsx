@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import HeroSection from "@/components/sections/HeroSection";
 import Container from "@/components/layout/Container";
+import ImageSlider from "@/components/ui/ImageSlider";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/motion/Reveal";
 import { applications } from "@/data/applications";
@@ -47,7 +48,8 @@ export default function ApplicationsPage() {
       <HeroSection
         size="page"
         eyebrow="Applications"
-        heading="Where quartz sand does the work."
+        heading="Where quartz sand"
+        headingAccent="does the work."
         subtext="Quartz sand is a core raw material in several industrial processes. Here are the sectors we supply." // PLACEHOLDER
         backgroundImage="/images/applications.png"
         backgroundAlt="Industrial applications of quartz sand"
@@ -69,15 +71,23 @@ export default function ApplicationsPage() {
                   {/* Image — alternates sides on desktop */}
                   <Reveal className={isEven ? undefined : "lg:order-last"}>
                     <div className="relative">
-                      <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] shadow-[var(--shadow-card)]">
-                        <Image
-                          src={app.imageSrc}
-                          alt={app.imageAlt}
-                          fill
+                      {app.slides ? (
+                        <ImageSlider
+                          slides={app.slides}
+                          label={`${app.title} photos`}
                           sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover transition-transform duration-700 hover:scale-105"
                         />
-                      </div>
+                      ) : (
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] shadow-[var(--shadow-card)]">
+                          <Image
+                            src={app.imageSrc}
+                            alt={app.imageAlt}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className="object-cover transition-transform duration-700 hover:scale-105"
+                          />
+                        </div>
+                      )}
                       {/* Accent decoration */}
                       <div
                         aria-hidden

@@ -15,6 +15,7 @@ Define these in `globals.css` under `@theme`. Never write raw hex values in comp
 | Token | Value | Use |
 |---|---|---|
 | `--color-primary` | `#0B2A43` | Headings, footer, dark sections |
+| `--color-primary-deep` | `#071D30` | Footer background |
 | `--color-accent` | `#0F6FA8` | Buttons, links, active states |
 | `--color-accent-hover` | `#0B5884` | Button and link hover |
 | `--color-sand` | `#D8C3A0` | Decorative lines and highlights only, never text on white |
@@ -25,8 +26,8 @@ Define these in `globals.css` under `@theme`. Never write raw hex values in comp
 | `--color-border` | `#E3E0DA` | Card and input borders |
 
 ## 3. Typography
-Load with `next/font`. Headings: **Space Grotesk** (600, 700). Body: **Inter** (400, 500).
-CSS variables: `--font-heading` (Space Grotesk) and `--font-body` (Inter), wired through Tailwind 4 `@theme` tokens.
+Load with `next/font`. Headings: **Space Grotesk** (600, 700). Body: **Inter** (400, 500). Accent: **Newsreader** italic (500), for about 20% of hero text: the label and the closing words of the H1.
+CSS variables: `--font-heading` (Space Grotesk) and `--font-body` (Inter), `--font-accent` (Newsreader), wired through Tailwind 4 `@theme` tokens.
 
 | Style | Desktop / Mobile | Line height |
 |---|---|---|
@@ -49,12 +50,13 @@ Sentence case for headings. Keep body lines under 70 characters.
 
 ## 5. Components
 - **Button:** `primary` (accent fill) and `secondary` (accent outline). Minimum height 44px.
+- **Logo:** always the `Logo` component; `light` on dark backgrounds, `color` on white. Use the tagline only at 200px wide or more.
 - **Navbar:** sticky, white; gains a border and shadow after scroll.
 - **SectionHeading:** small label, H2, one supporting line.
 - **ProductCard:** image, name, grade or mesh size, short line, "View details".
 - **SpecTable:** scrolls sideways on mobile.
 - **EnquiryForm:** name, company, phone, email, product, quantity, message.
-- **Footer:** primary background with contact details.
+- **Footer:** `--color-primary-deep` background under a wave divider; logo with tagline, quote button, page and application links, contact details.
 
 Build each once and reuse it. Add a variant instead of copying a component.
 
@@ -84,9 +86,13 @@ Never animate the same element with two of these.
 ### Allowed patterns
 1. Fade up on section entry, once only, starting at `top 80%`.
 2. Stagger for card grids.
-3. Hero: heading, text, then buttons; finished within 1.2s.
+3. Hero: heading, text, then buttons; finished within 1.2s. Home hero only: sand from the video writes the text once in about 3s; buttons still appear within 1.5s.
 4. Counters for real client figures only.
 5. Card hover: lift 4px, image scale 1.03.
+6. Button hover, focus and press: sand pours in and fills the button (0.7s in, 0.45s out); label turns `--color-primary`. CSS only, `.btn-sand` in `globals.css`.
+7. Image slider (`ImageSlider`): photos slide sideways over 0.6s every 4.5s. Pauses on hover, focus and off screen; has a pause button; no autoplay with reduced motion.
+8. Home hero: silent looping video (`hero-loop.mp4`) over its poster image, with a pause button. Not played with reduced motion.
+9. `Waves`: slow sand-and-water divider under the hero and above the footer. CSS only, still with reduced motion.
 
 ### Must follow
 - Animate only `transform` and `opacity`.

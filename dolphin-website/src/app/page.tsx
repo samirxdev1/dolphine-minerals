@@ -7,6 +7,7 @@ import Container from "@/components/layout/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ProductCard from "@/components/ui/ProductCard";
 import Reveal from "@/components/motion/Reveal";
+import ImageSlider from "@/components/ui/ImageSlider";
 import Button from "@/components/ui/Button";
 import { products } from "@/data/products";
 import { applications } from "@/data/applications";
@@ -20,9 +21,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Quartz sand supplier", // PLACEHOLDER: confirm preferred page title
+  title: "Quartz sand for water treatment", // PLACEHOLDER: confirm preferred page title
   description:
-    "Dolphin supplies washed, graded quartz sand in bulk to water treatment plants, glass works, and foundries. Samples on request.", // PLACEHOLDER
+    "Dolphin supplies washed, graded quartz sand as filter media for municipal water, effluent and sewage treatment plants. Samples on request.", // PLACEHOLDER
 };
 
 // PLACEHOLDER — replace with verified figures
@@ -58,29 +59,34 @@ const whyUsFeatures = [
 
 export default function HomePage() {
   const featuredProducts = products.slice(0, 3);
+  const featuredApp = applications.find((app) => app.slides);
+  const otherApps = applications.filter((app) => app !== featuredApp);
 
   return (
     <>
       {/* 1. Hero */}
       <HeroSection
         size="full"
-        eyebrow="Quartz sand supplier"
-        heading="Clean, graded quartz sand for industrial use."
-        subtext="We supply washed and screened quartz sand to water-treatment plants, glass works, and foundries. Bulk orders, tested batches, on-spec delivery."
-        backgroundImage="/images/hero.png"
-        backgroundAlt="Quartz sand close-up"
+        eyebrow="Water treatment & purification"
+        heading="Clean water starts with the"
+        headingAccent="right sand."
+        subtext="We supply washed, graded quartz sand as filter media for municipal water, effluent and sewage treatment plants. Bulk orders, tested batches, delivery to spec."
+        backgroundImage="/images/hero-poster.webp"
+        backgroundAlt="Quartz sand pouring from a conveyor onto a stockpile"
+        backgroundVideo="/videos/hero-loop.mp4"
+        sandSource={{ x: 0.71, y: 0.27 }}
         ctas={[
           { label: "Request a quote", href: "/contact", variant: "primary" },
           {
-            label: "View products",
-            href: "/products",
+            label: "Water treatment uses",
+            href: "/applications#water-treatment",
             variant: "secondary-on-dark",
           },
         ]}
       />
 
       {/* 2. Stat strip */}
-      <StatStrip stats={homeStats} />
+      <StatStrip stats={homeStats} className="border-t-0" />
 
       {/* 3. About strip — intro with image */}
       <section className="py-20 md:py-28 bg-[var(--color-white)]">
@@ -178,8 +184,37 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {applications.map((app, i) => (
+          {featuredApp?.slides && (
+            <div className="mt-14 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+              <Reveal>
+                <ImageSlider
+                  slides={featuredApp.slides}
+                  label={`${featuredApp.title} photos`}
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                />
+              </Reveal>
+              <Reveal delay={0.15}>
+                <h3 className="font-heading font-bold text-[var(--color-primary)] text-[24px] leading-[1.2] md:text-[32px]">
+                  {featuredApp.title}
+                </h3>
+                <p className="mt-4 max-w-[55ch] text-[var(--color-muted)] text-[16px] leading-[1.7] md:text-[17px]">
+                  {featuredApp.description}
+                </p>
+                <div className="mt-8">
+                  <Button
+                    href={`/applications#${featuredApp.id}`}
+                    variant="secondary"
+                    size="md"
+                  >
+                    See water treatment uses
+                  </Button>
+                </div>
+              </Reveal>
+            </div>
+          )}
+
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {otherApps.map((app, i) => (
               <Reveal key={app.id} delay={i * 0.08}>
                 <Link
                   href={`/applications#${app.id}`}
@@ -190,7 +225,7 @@ export default function HomePage() {
                       src={app.imageSrc}
                       alt={app.imageAlt}
                       fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {/* Gradient overlay */}

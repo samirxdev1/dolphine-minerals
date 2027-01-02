@@ -1,102 +1,131 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
 import Container from "./Container";
+import Button from "@/components/ui/Button";
+import Logo from "@/components/ui/Logo";
+import Waves from "@/components/ui/Waves";
+import { applications } from "@/data/applications";
 import { navLinks, siteContact, siteMeta } from "@/data/site";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+
+const contactItems = [
+  { icon: MapPin, label: "Address", value: siteContact.address },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: siteContact.phone,
+    href: `tel:${siteContact.phone.replace(/\s/g, "")}`,
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: siteContact.email,
+    href: `mailto:${siteContact.email}`,
+  },
+  { icon: Clock, label: "Hours", value: siteContact.hours },
+];
+
+const headingClass =
+  "mb-5 font-heading font-semibold text-[var(--color-sand)] text-[13px] leading-[1.4]";
+const linkClass =
+  "inline-block py-1 text-[15px] leading-[1.5] text-white/75 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-sand)]";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[var(--color-primary)] text-[var(--color-white)]">
-      {/* Top decorative line */}
-      <div
-        aria-hidden
-        className="absolute left-0 right-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--color-sand)] to-transparent"
+    <footer className="relative bg-[var(--color-primary-deep)] text-white">
+      {/* Waves rise over the end of the page above, echoing the hero */}
+      <Waves
+        front="var(--color-primary-deep)"
+        className="bottom-full -mb-px h-12 md:h-16"
       />
 
-      <Container className="py-16 md:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr_1.3fr]">
+      <Container className="relative pb-8 pt-14 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.6fr_0.7fr_1.2fr_1.5fr] lg:gap-x-10">
           {/* Brand */}
-          <div>
-            <Link href="/" className="inline-flex items-center" aria-label={`${siteMeta.name}, home`}>
-              <Image
-                src="/images/logo.svg"
-                alt="Dolphin"
-                width={168}
-                height={42}
-                loading="lazy"
-                className="h-9 w-auto md:h-10"
-                style={{ filter: "brightness(0) invert(1)" }}
-              />
+          <div className="col-span-2 lg:col-span-1">
+            <Link
+              href="/"
+              className="inline-block"
+              aria-label={`${siteMeta.name}, home`}
+            >
+              <Logo tone="light" withTagline className="w-[240px]" />
             </Link>
-            <p className="mt-4 max-w-[40ch] text-[var(--color-sand)]/90 text-[14px] leading-[1.6]">
-              {siteMeta.tagline}
-            </p>
-            <p className="mt-4 max-w-[40ch] text-white/60 text-[13px] leading-[1.6]">
+            <p className="mt-7 max-w-[36ch] text-[15px] leading-[1.7] text-white/75">
               {/* PLACEHOLDER */}
-              Washed, graded quartz sand supplied in bulk to manufacturers, construction firms, and filtration specialists.
+              Washed, graded quartz sand for water treatment plants, pool
+              filtration and industry, supplied in bulk.
             </p>
+            <div className="mt-7">
+              <Button href="/contact" variant="primary" size="md">
+                Get a quote
+              </Button>
+            </div>
           </div>
 
-          {/* Nav */}
-          <div>
-            <p className="mb-5 font-heading font-semibold text-[var(--color-sand)] text-[12px] uppercase tracking-[0.18em]">
-              Navigation
-            </p>
-            <ul className="flex flex-col gap-3">
+          {/* Pages */}
+          <nav aria-label="Footer">
+            <h2 className={headingClass}>Explore</h2>
+            <ul className="flex flex-col gap-1.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[14px] text-white/75 transition-colors duration-200 hover:text-[var(--color-white)]"
-                  >
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
+
+          {/* Applications */}
+          <nav aria-label="Applications">
+            <h2 className={headingClass}>Applications</h2>
+            <ul className="flex flex-col gap-1.5">
+              {applications.map((app) => (
+                <li key={app.id}>
+                  <Link href={`/applications#${app.id}`} className={linkClass}>
+                    {app.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* Contact */}
-          <div>
-            <p className="mb-5 font-heading font-semibold text-[var(--color-sand)] text-[12px] uppercase tracking-[0.18em]">
-              Get in touch
-            </p>
-            <ul className="flex flex-col gap-4 text-[14px] text-white/75">
-              <li className="flex items-start gap-3">
-                <MapPin size={16} aria-hidden className="mt-0.5 flex-shrink-0 text-[var(--color-sand)]" />
-                <span className="leading-[1.5]">{siteContact.address}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Phone size={16} aria-hidden className="mt-0.5 flex-shrink-0 text-[var(--color-sand)]" />
-                <a
-                  href={`tel:${siteContact.phone}`}
-                  className="transition-colors duration-200 hover:text-white"
-                >
-                  {siteContact.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Mail size={16} aria-hidden className="mt-0.5 flex-shrink-0 text-[var(--color-sand)]" />
-                <a
-                  href={`mailto:${siteContact.email}`}
-                  className="transition-colors duration-200 hover:text-white"
-                >
-                  {siteContact.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock size={16} aria-hidden className="mt-0.5 flex-shrink-0 text-[var(--color-sand)]" />
-                <span className="leading-[1.5]">{siteContact.hours}</span>
-              </li>
+          <div className="col-span-2 lg:col-span-1">
+            <h2 className={headingClass}>Get in touch</h2>
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+              {contactItems.map(({ icon: Icon, label, value, href }) => (
+                <li key={label} className="flex items-center gap-3.5">
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-[8px] bg-white/[0.07] text-[var(--color-sand)]">
+                    <Icon size={17} aria-hidden />
+                  </span>
+                  <span className="min-w-0 text-[15px] leading-[1.5]">
+                    <span className="sr-only">{label}: </span>
+                    {href ? (
+                      <a href={href} className={`${linkClass} break-words`}>
+                        {value}
+                      </a>
+                    ) : (
+                      <span className="text-white/75">{value}</span>
+                    )}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-8 text-[12px] text-white/50 md:flex-row md:items-center md:justify-between">
-          <p>
-            &copy; 2025 {siteContact.company}. All rights reserved.
+        <div className="mt-14 flex items-center justify-between gap-6 border-t border-white/10 pt-6">
+          <p className="text-[13px] leading-[1.6] text-white/65">
+            &copy; {new Date().getFullYear()} {siteContact.company}. All rights
+            reserved.
           </p>
-          <p className="text-white/40">Built for industrial clients.</p>
+          <a
+            href="#top"
+            className="inline-flex min-h-[44px] flex-shrink-0 items-center gap-2 text-[14px] font-medium text-white/75 transition-colors duration-200 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-sand)]"
+          >
+            Back to top
+            <ArrowUp size={16} aria-hidden />
+          </a>
         </div>
       </Container>
     </footer>

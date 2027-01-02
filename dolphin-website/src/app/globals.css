@@ -3,6 +3,7 @@
 @theme {
   /* Colour tokens */
   --color-primary: #0B2A43;
+  --color-primary-deep: #071D30;
   --color-accent: #0F6FA8;
   --color-accent-hover: #0B5884;
   --color-sand: #D8C3A0;
@@ -15,6 +16,7 @@
   /* Typography — next/font sets --font-heading / --font-body on <html> */
   --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: "Newsreader", ui-serif, Georgia, serif;
 
   /* Spacing scale */
   --spacing-1: 4px;
@@ -43,4 +45,146 @@ body {
   color: var(--color-text);
   background: var(--color-white);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Sand-pour button: grains fall while a dune rises to fill the button */
+.btn-sand {
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-sand-grains,
+.btn-sand-fill {
+  position: absolute;
+  pointer-events: none;
+}
+
+.btn-sand-grains {
+  inset: -48px 0 0;
+  opacity: 0;
+  /* 48px-tall tile: must match the distance in sand-fall so the loop is seamless */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='48' stroke-linecap='round'%3E%3Cpath stroke='%23D8C3A0' stroke-width='1.3' d='M116 36v.8M122 41v1.6M138 41v.3M41 40v.3M154 2v.8M164 19v.8M105 36v.3M18 37v.3M176 1v.3M19 37v1.6M86 1v.8M120 32v.3M34 27v1.6M70 38v.8M148 7v.3M85 19v.8M63 1v1.6M124 37v.3M157 16v1.6M176 25v.8M10 33v.8M76 34v.3M158 40v.3M106 29v.3M147 9v.3M177 34v1.6M80 3v.3M80 21v.3'/%3E%3Cpath stroke='%23C4A877' stroke-width='1.1' d='M116 33v1.6M48 7v.8M153 26v.8M136 5v.3M84 29v1.6M2 43v.3M66 21v.3M103 7v.8M54 4v.8M51 44v.8M31 9v.3M175 36v.3M99 8v.8M6 14v.3M38 14v.8M19 5v.3M95 24v1.6M99 12v1.6M49 11v1.6M155 6v.8M62 26v.8M18 9v.3M72 14v.3M16 3v.3M93 9v.8M36 38v.3M154 41v.3M19 5v.8'/%3E%3Cpath stroke='%23ECDFC8' stroke-width='.9' d='M49 12v1.6M78 10v.3M168 40v1.6M10 13v.3M51 34v.3M118 42v.8M132 19v.3M99 5v.3M97 26v.8M87 6v.8M26 1v.3M115 33v.3M108 14v.3M101 39v1.6M67 1v1.6M54 38v1.6M117 9v1.6M40 20v.3M162 36v.3M13 7v.3M108 39v.8M123 36v1.6M5 5v.8M73 24v1.6M85 43v1.6M5 31v.8M124 5v1.6M140 24v1.6'/%3E%3C/svg%3E");
+  transition: opacity 0.2s ease;
+}
+
+.btn-sand-fill {
+  /* 14px taller than the button so the dune crest ends above the top edge */
+  inset: -14px -15% 0;
+  background-color: var(--color-sand);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .48 0 0 0 0 .35 0 0 0 0 .17 1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M0 9C25 9 40 1 65 1S105 11 130 11 170 4 200 7V14H0Z'/%3E%3C/svg%3E"),
+    linear-gradient(#000, #000);
+  mask-size: 100% 14px, 100% calc(100% - 13px);
+  mask-position: top, bottom;
+  mask-repeat: no-repeat;
+  transform: translate(-10%, 101%);
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.btn-sand:is(:hover, :focus-visible, :active) {
+  color: var(--color-primary);
+  border-color: var(--color-sand);
+  /* wait until the sand is behind the label */
+  transition-delay: 0.25s;
+}
+
+.btn-sand:is(:hover, :focus-visible, :active) .btn-sand-fill {
+  transform: none;
+  transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.35, 1);
+}
+
+.btn-sand:is(:hover, :focus-visible, :active) .btn-sand-grains {
+  opacity: 1;
+  animation: sand-fall 0.35s linear 3;
+}
+
+@keyframes sand-fall {
+  to {
+    transform: translateY(48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sand-grains {
+    display: none;
+  }
+
+  .btn-sand .btn-sand-fill,
+  .btn-sand:is(:hover, :focus-visible, :active) .btn-sand-fill {
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .btn-sand:not(:hover, :focus-visible, :active) .btn-sand-fill {
+    opacity: 0;
+  }
+
+  .btn-sand:is(:hover, :focus-visible, :active) {
+    transition-delay: 0s;
+  }
+}
+
+/* Home hero: 16:9 box sized like object-fit: cover, with a focus point so phones still see the conveyor */
+.hero-stage {
+  --focus-x: 74%;
+  position: absolute;
+  top: 50%;
+  left: var(--focus-x);
+  aspect-ratio: 16 / 9;
+  /* width = max(section width, section height * 16/9) */
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(calc(var(--focus-x) * -1), -50%);
+}
+
+@media (min-width: 1024px) {
+  .hero-stage {
+    --focus-x: 50%;
+  }
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  animation: wave 22s linear infinite;
+}
+
+.wave-mid {
+  animation-duration: 30s;
+  animation-direction: reverse;
+}
+
+.wave-slow {
+  animation-duration: 40s;
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+}
+
+/* Hero text written by sand (src/lib/sandWriter.ts). Hidden before the script starts so
+   it does not flash; if the script never runs, the animation shows it anyway. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .sand-written {
+    opacity: 0;
+    animation: sand-written-fallback 0.3s 4s forwards;
+  }
+}
+
+@keyframes sand-written-fallback {
+  to {
+    opacity: 1;
+  }
 }

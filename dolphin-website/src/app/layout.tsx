@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Space_Grotesk, Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -20,6 +20,14 @@ const inter = Inter({
   display: "swap",
 });
 
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["500"],
+  style: ["italic"],
+  variable: "--font-accent",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: siteMeta.name,
@@ -35,8 +43,9 @@ export default function RootLayout({
 }) {
   return (
     <html
+      id="top"
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} h-full`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${newsreader.variable} h-full`}
     >
       <body className="flex min-h-full flex-col antialiased">
         <MotionProvider>

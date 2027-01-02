@@ -45,7 +45,8 @@ export default function ContactPage() {
       <HeroSection
         size="page"
         eyebrow="Contact us"
-        heading="Tell us what you need."
+        heading="Tell us"
+        headingAccent="what you need."
         subtext="Fill in the form and we reply within one business day. For urgent enquiries, call the number below."
       />
 

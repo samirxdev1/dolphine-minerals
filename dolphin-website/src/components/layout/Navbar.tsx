@@ -2,11 +2,11 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Container from "./Container";
+import Logo from "@/components/ui/Logo";
 import Button from "@/components/ui/Button";
 import { navLinks, siteMeta } from "@/data/site";
 import { motionTokens } from "@/lib/motion";
@@ -41,29 +41,14 @@ export default function Navbar() {
           className="flex items-center gap-2"
           aria-label={`${siteMeta.name}, home`}
         >
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: motionTokens.duration.base, ease: motionTokens.ease.motion }}
-            className="inline-flex items-center"
-            style={{
-              filter: scrolled ? "none" : "brightness(0) invert(1)",
-              transition: "filter 200ms ease",
-            }}
-          >
-            <Image
-              src="/images/logo.svg"
-              alt="Dolphin"
-              width={144}
-              height={36}
-              priority
-              className="h-7 w-auto md:h-9"
-            />
-          </motion.span>
+          <Logo
+            tone={scrolled ? "color" : "light"}
+            className="w-[140px] lg:w-[164px]"
+          />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-10 md:flex">
+        <nav className="hidden items-center gap-6 md:flex lg:gap-10">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (

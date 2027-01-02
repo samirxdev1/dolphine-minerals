@@ -1,11 +1,42 @@
+import type { Slide } from "@/components/ui/ImageSlider";
+
 export interface Application {
   id: string;
   title: string;
   description: string;
   imageSrc: string;
   imageAlt: string;
+  slides?: Slide[]; // shown as a slider instead of the single image
   learnMoreHref: string;
 }
+
+// Generic stock photos, not Dolphin sites. The last three are public domain,
+// from Wikimedia Commons:
+// - File:The different layers of a filter used at drinking water facilities.jpg (US EPA)
+// - File:Decantação.jpg (zardeto)
+// - File:Irrigation and Water (20150827-NRCS-LSC-0091).jpg (USDA)
+const waterTreatmentSlides: Slide[] = [
+  {
+    src: "/images/water-filter-tanks.webp",
+    alt: "Two blue pressure filter tanks with pipework beside a water basin",
+    caption: "Pressure filter tanks",
+  },
+  {
+    src: "/images/water-filter-layers.webp",
+    alt: "Cutaway of a drinking water filter showing layers of dark media, sand and gravel",
+    caption: "Sand and gravel filter layers",
+  },
+  {
+    src: "/images/water-settling-basins.webp",
+    alt: "Rows of concrete settling basins at a water treatment plant",
+    caption: "Settling basins",
+  },
+  {
+    src: "/images/water-clarified.webp",
+    alt: "Clear water spilling into a channel in a sedimentation tank",
+    caption: "Clarified water overflow",
+  },
+];
 
 // PLACEHOLDER — replace all values with verified content before launch
 export const applications: Application[] = [
@@ -16,6 +47,7 @@ export const applications: Application[] = [
       "Quartz sand is the standard filter media for effluent treatment, sewage treatment, and municipal water systems. Consistent grain size keeps flow rates steady and particulate capture predictable.", // PLACEHOLDER
     imageSrc: "/images/app-etp-stp.png",
     imageAlt: "Effluent and sewage treatment plant using quartz sand filter media",
+    slides: waterTreatmentSlides,
     learnMoreHref: "#water-treatment",
   },
   {

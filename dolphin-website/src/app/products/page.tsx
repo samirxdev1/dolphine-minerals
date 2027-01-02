@@ -50,7 +50,8 @@ export default function ProductsPage() {
       <HeroSection
         size="page"
         eyebrow="Our products"
-        heading="Quartz sand grades, by spec."
+        heading="Quartz sand grades,"
+        headingAccent="by spec."
         subtext="A range of grades and mesh sizes, all washed and screened to fixed tolerances. Ask for a spec sheet or pricing." // PLACEHOLDER
         backgroundImage="/images/product-cards.png"
         backgroundAlt="Quartz sand products"

@@ -56,7 +56,8 @@ export default function AboutPage() {
       <HeroSection
         size="page"
         eyebrow="About Dolphin"
-        heading="A quartz sand supplier, built to spec."
+        heading="A quartz sand supplier,"
+        headingAccent="built to spec."
         subtext="We started with one product and a simple promise: deliver the grade our clients specified, on time. That is still the job." // PLACEHOLDER
         backgroundImage="/images/about.png"
         backgroundAlt="Dolphin operations"
